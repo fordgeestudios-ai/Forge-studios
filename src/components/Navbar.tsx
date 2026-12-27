@@ -1,27 +1,45 @@
 import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
-export default function Navbar() {
+interface NavbarProps {
+  activePage?: "home" | "privacy";
+  onNavigateHome?: (sectionId?: string) => void;
+}
+
+export default function Navbar({ activePage = "home", onNavigateHome }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "#home", id: "home" },
+    { name: "Services", href: "#services", id: "services" },
+    { name: "About", href: "#about", id: "about" },
+    { name: "Contact", href: "#contact", id: "contact" },
   ];
+
+  const handleLinkClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (onNavigateHome && activePage !== "home") {
+      e.preventDefault();
+      onNavigateHome(sectionId);
+    }
+    setIsOpen(false);
+  };
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-off-white/80 backdrop-blur-md border-b border-ink/5">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <motion.div 
+        <motion.a
+          href="#home"
+          onClick={(e) => handleLinkClick(e, "home")}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="text-2xl font-display font-bold tracking-tighter"
+          className="text-2xl font-display font-bold tracking-tighter cursor-pointer"
         >
           FORGE<span className="text-mango">STUDIOS</span>
-        </motion.div>
+        </motion.a>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-10">
@@ -29,6 +47,7 @@ export default function Navbar() {
             <motion.a
               key={link.name}
               href={link.href}
+              onClick={(e) => handleLinkClick(e, link.id)}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
@@ -66,7 +85,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => handleLinkClick(e, link.id)}
               className="text-xl font-display font-bold text-ink"
             >
               {link.name}

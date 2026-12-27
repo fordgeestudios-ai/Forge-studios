@@ -17,9 +17,13 @@ import {
   Users, 
   Target, 
   Layers,
-  Zap
+  Zap,
+  ShieldCheck,
+  Eye
 } from "lucide-react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Navbar from "./components/Navbar";
+import PrivacyPolicy from "./components/PrivacyPolicy";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -34,10 +38,77 @@ const staggerContainer = {
 };
 
 export default function App() {
+  const [activePage, setActivePage] = useState<"home" | "privacy">(() =>
+    typeof window !== "undefined" &&
+    window.location.hash.startsWith("#privacy-policy")
+      ? "privacy"
+      : "home"
+  );
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      if (window.location.hash.startsWith("#privacy-policy")) {
+        setActivePage("privacy");
+        const sectionId = window.location.hash.split("/")[1];
+        if (sectionId) {
+          requestAnimationFrame(() => {
+            document
+              .getElementById(sectionId)
+              ?.scrollIntoView({ behavior: "smooth" });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else {
+        setActivePage("home");
+      }
+    };
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const openPrivacyPolicy = (e?: MouseEvent<HTMLAnchorElement>) => {
+    if (e) e.preventDefault();
+    window.location.hash = "privacy-policy";
+    setActivePage("privacy");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToHome = (sectionId?: string) => {
+    setActivePage("home");
+    if (sectionId && sectionId !== "home") {
+      window.location.hash = sectionId;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document
+            .getElementById(sectionId)
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      });
+    } else {
+      window.location.hash = "home";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleFooterNav = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (activePage !== "home") {
+      e.preventDefault();
+      navigateToHome(sectionId);
+    }
+  };
+
   return (
     <div className="min-h-screen selection:bg-mango selection:text-ink">
-      <Navbar />
+      <Navbar activePage={activePage} onNavigateHome={navigateToHome} />
 
+      {activePage === "privacy" ? (
+        <PrivacyPolicy onBackHome={() => navigateToHome("home")} />
+      ) : (
+        <>
       {/* 1. HERO SECTION */}
       <section id="home" className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
@@ -78,17 +149,102 @@ export default function App() {
             className="relative"
           >
             <div className="aspect-square bg-gradient-to-br from-mango/20 to-transparent rounded-full blur-3xl absolute -inset-10 -z-10" />
-            <div className="relative bg-white p-8 rounded-3xl shadow-2xl border border-ink/5 transform rotate-2">
-              <div className="space-y-4">
-                <div className="h-4 w-3/4 bg-ink/5 rounded-full" />
-                <div className="h-4 w-1/2 bg-ink/5 rounded-full" />
-                <div className="grid grid-cols-3 gap-4 pt-4">
-                  <div className="aspect-square bg-mango/10 rounded-2xl" />
-                  <div className="aspect-square bg-mango/10 rounded-2xl" />
-                  <div className="aspect-square bg-mango/10 rounded-2xl" />
+            <div className="relative bg-white p-7 sm:p-8 rounded-3xl shadow-2xl border border-ink/5 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+              <div className="space-y-5">
+                {/* Card Header */}
+                <div className="pr-10">
+                  <p className="text-xs font-bold uppercase tracking-widest text-mango mb-1.5">
+                    Metrics That Matter
+                  </p>
+                  <h3 className="text-2xl font-display font-bold text-ink leading-tight">
+                    Beyond Likes &amp; Vanity Reach
+                  </h3>
+                  <p className="text-sm text-grey mt-1">
+                    What strategic content compounds over time
+                  </p>
                 </div>
-                <div className="h-32 w-full bg-ink/5 rounded-2xl flex items-center justify-center">
-                  <Zap className="text-mango" size={48} />
+
+                {/* 3 Core Authority Metric Tiles */}
+                <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                  {[
+                    {
+                      icon: <Eye size={20} className="text-ink" />,
+                      label: "Recall",
+                      sub: "Visibility",
+                    },
+                    {
+                      icon: <ShieldCheck size={20} className="text-ink" />,
+                      label: "Trust",
+                      sub: "Authority",
+                    },
+                    {
+                      icon: <Target size={20} className="text-ink" />,
+                      label: "Leads",
+                      sub: "High-Intent",
+                    },
+                  ].map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="bg-mango/15 border border-mango/25 rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[104px]"
+                    >
+                      <div className="w-9 h-9 bg-mango/30 rounded-xl flex items-center justify-center mb-3">
+                        {metric.icon}
+                      </div>
+                      <div>
+                        <p className="text-sm sm:text-base font-display font-bold text-ink leading-tight">
+                          {metric.label}
+                        </p>
+                        <p className="text-[11px] sm:text-xs font-medium text-grey mt-0.5">
+                          {metric.sub}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bottom Compounding Growth Panel */}
+                <div className="bg-ink text-off-white rounded-2xl p-5 flex flex-col justify-between gap-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-mango">
+                        Compounding Output
+                      </p>
+                      <p className="text-base sm:text-lg font-display font-bold mt-0.5">
+                        Consistency to Market Authority
+                      </p>
+                    </div>
+                    <Zap className="text-mango shrink-0" size={22} />
+                  </div>
+
+                  {/* Animated Rising Momentum Bars */}
+                  <div className="flex items-end gap-2 h-16 pt-1" aria-hidden="true">
+                    {[24, 34, 42, 56, 68, 84, 100].map((height, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ scaleY: 0 }}
+                        whileInView={{ scaleY: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.5,
+                          delay: 0.1 + idx * 0.06,
+                          ease: "easeOut",
+                        }}
+                        style={{ height: `${height}%`, originY: 1 }}
+                        className={`flex-1 rounded-t-md ${
+                          idx >= 5
+                            ? "bg-mango"
+                            : idx >= 3
+                            ? "bg-mango/55"
+                            : "bg-off-white/20"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-off-white/60 font-medium border-t border-off-white/10 pt-3">
+                    <span>Content System</span>
+                    <span className="text-mango font-bold">Inbound Demand</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -483,6 +639,9 @@ export default function App() {
         </motion.div>
       </section>
 
+        </>
+      )}
+
       {/* 10. FOOTER */}
       <footer className="py-20 bg-off-white border-t border-ink/5">
         <div className="max-w-7xl mx-auto px-6">
@@ -496,10 +655,10 @@ export default function App() {
             <div>
               <h4 className="font-bold mb-6 uppercase tracking-widest text-sm">Links</h4>
               <ul className="space-y-4 text-grey">
-                <li><a href="#home" className="hover:text-mango transition-colors">Home</a></li>
-                <li><a href="#services" className="hover:text-mango transition-colors">Services</a></li>
-                <li><a href="#about" className="hover:text-mango transition-colors">About</a></li>
-                <li><a href="#contact" className="hover:text-mango transition-colors">Contact</a></li>
+                <li><a href="#home" onClick={(e) => handleFooterNav(e, "home")} className="hover:text-mango transition-colors">Home</a></li>
+                <li><a href="#services" onClick={(e) => handleFooterNav(e, "services")} className="hover:text-mango transition-colors">Services</a></li>
+                <li><a href="#about" onClick={(e) => handleFooterNav(e, "about")} className="hover:text-mango transition-colors">About</a></li>
+                <li><a href="#contact" onClick={(e) => handleFooterNav(e, "contact")} className="hover:text-mango transition-colors">Contact</a></li>
               </ul>
             </div>
             <div>
@@ -515,7 +674,17 @@ export default function App() {
           <div className="pt-8 border-t border-ink/5 flex flex-col md:flex-row justify-between items-center gap-4 text-grey/60 text-sm">
             <p>© 2026 Forge Studios. All rights reserved.</p>
             <div className="flex gap-8">
-              <a href="/privacy.html" className="hover:text-ink transition-colors">Privacy Policy</a>
+              <a
+                href="#privacy-policy"
+                onClick={openPrivacyPolicy}
+                className={
+                  activePage === "privacy"
+                    ? "text-ink font-semibold"
+                    : "hover:text-ink transition-colors"
+                }
+              >
+                Privacy Policy
+              </a>
               <a href="/terms.html" className="hover:text-ink transition-colors">Terms of Service</a>
             </div>
           </div>
