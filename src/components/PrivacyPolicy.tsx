@@ -1,11 +1,11 @@
-import { motion } from "motion/react";
-import { ArrowLeft, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, getWhatsAppUrl } from "../data/studioData";
 
 interface PrivacyPolicyProps {
   onBackHome: () => void;
 }
 
-const sections = [
+const SECTIONS = [
   { id: "introduction", title: "1. Introduction" },
   { id: "information-collected", title: "2. Information We Collect" },
   { id: "how-we-use", title: "3. How We Use Your Information" },
@@ -18,68 +18,45 @@ const sections = [
   { id: "contact-us", title: "10. Contact Us" },
 ];
 
-const fadeIn = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, ease: "easeOut" },
-};
-
 export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
   return (
-    <main className="pt-28 pb-24 md:pt-36 md:pb-32 min-h-screen">
+    <main className="pt-28 pb-24 md:pt-36 md:pb-32 min-h-screen bg-off-white">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.button
+        <button
           type="button"
           onClick={onBackHome}
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 text-sm font-bold text-grey hover:text-ink transition-colors mb-10 cursor-pointer group"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-grey hover:text-ink transition-colors mb-10 cursor-pointer"
         >
-          <ArrowLeft
-            size={18}
-            className="text-mango transition-transform group-hover:-translate-x-1"
-          />
+          <ArrowLeft size={16} />
           Back to Home
-        </motion.button>
+        </button>
 
         {/* Page Header */}
-        <motion.div
-          {...fadeIn}
-          className="relative bg-ink text-off-white rounded-[2.5rem] p-10 md:p-16 mb-16 overflow-hidden"
-        >
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-mango/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 text-mango font-bold text-sm uppercase tracking-widest mb-6">
-              <ShieldCheck size={20} />
-              Legal & Trust
-            </div>
-            <h1 className="text-4xl md:text-6xl leading-[1.1] mb-6">
-              Privacy Policy
-            </h1>
-            <p className="text-lg md:text-xl text-off-white/75 leading-relaxed mb-6">
-              At Forge Studios, trust is the foundation of every brand we build.
-              This policy explains clearly how we collect, use, and protect
-              your information when you visit our website or work with us.
-            </p>
-            <p className="text-sm text-off-white/50">
-              Last updated: December 27, 2026
-            </p>
-          </div>
-        </motion.div>
+        <div className="bg-ink text-off-white rounded-2xl p-10 md:p-14 mb-16">
+          <p className="text-sm font-medium text-mango mb-4">Legal &amp; Trust</p>
+          <h1 className="text-4xl md:text-5xl leading-[1.08] mb-5 max-w-2xl">
+            Privacy Policy
+          </h1>
+          <p className="text-base md:text-lg text-off-white/75 leading-relaxed max-w-[65ch] mb-6">
+            At Forge Studios, trust is the foundation of every brand we build.
+            This policy explains clearly how we collect, use, and protect your
+            information when you visit our website or work with us.
+          </p>
+          <p className="text-sm text-off-white/55">
+            Last updated: December 27, 2026
+          </p>
+        </div>
 
         {/* Content Grid */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Quick Navigation Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="bg-white border border-ink/5 rounded-3xl p-8 shadow-sm">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-ink mb-5">
-                On This Page
+            <div className="bg-surface border border-ink/8 rounded-2xl p-7">
+              <h2 className="text-sm font-semibold text-ink mb-5">
+                On this page
               </h2>
-              <div className="h-1 w-12 bg-mango rounded-full mb-6" />
               <nav aria-label="Privacy policy sections">
-                <ul className="space-y-3">
-                  {sections.map((section) => (
+                <ul className="space-y-3 border-t border-ink/8 pt-5">
+                  {SECTIONS.map((section) => (
                     <li key={section.id}>
                       <a
                         href={`#privacy-policy/${section.id}`}
@@ -89,7 +66,7 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
                             .getElementById(section.id)
                             ?.scrollIntoView({ behavior: "smooth" });
                         }}
-                        className="text-sm font-medium text-grey hover:text-mango transition-colors block py-0.5"
+                        className="text-sm text-grey hover:text-ink transition-colors block"
                       >
                         {section.title}
                       </a>
@@ -100,23 +77,21 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
             </div>
           </aside>
 
-          {/* Policy Body */}
           <article className="lg:col-span-8 space-y-12 text-grey leading-relaxed">
             <section id="introduction" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
                 1. Introduction
               </h2>
-              <p className="mb-4">
+              <p className="mb-4 max-w-[68ch]">
                 This Privacy Policy applies to the website operated by{" "}
                 <strong className="text-ink">Forge Studios</strong> and to the
-                branding, content creation, content distribution, brand
-                positioning, and content systems services we offer.
+                branding, content strategy, scripting, shoot direction, editing,
+                distribution, and enquiry conversion services we offer.
               </p>
-              <p>
+              <p className="max-w-[68ch]">
                 By browsing our website or initiating a conversation with us
                 through our linked channels, you agree to the practices
-                described in this policy. If you do not agree with any part of
-                this policy, please discontinue use of the website.
+                described in this policy.
               </p>
             </section>
 
@@ -124,45 +99,34 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
                 2. Information We Collect
               </h2>
-              <p className="mb-4">
-                Our website is designed to be simple and privacy-conscious. We
-                do not require you to create an account or submit payment
-                information on this site. We may collect information in the
-                following ways:
+              <p className="mb-4 max-w-[68ch]">
+                We do not require account creation or payment details on this
+                website. Information may be collected in the following ways:
               </p>
-              <ul className="space-y-3 ml-1">
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    <strong className="text-ink">
-                      Information You Voluntarily Provide:
-                    </strong>{" "}
-                    When you reach out to us via WhatsApp or email, we receive
-                    the details you choose to share, such as your name, phone
-                    number, email address, business name, social media handles,
-                    and project goals.
-                  </span>
+              <ul className="space-y-3 max-w-[68ch]">
+                <li className="border-b border-ink/8 pb-3">
+                  <strong className="text-ink">
+                    Information you voluntarily share:
+                  </strong>{" "}
+                  When you complete the strategy brief or message us on WhatsApp
+                  or email, we receive details you choose to provide such as
+                  your name, phone number, business type, Instagram handle, and
+                  project goals.
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    <strong className="text-ink">
-                      Client Project Materials:
-                    </strong>{" "}
-                    If you engage Forge Studios for services, we may receive
-                    brand guidelines, media assets, creative briefs, and
-                    account access details required to deliver agreed work.
-                  </span>
+                <li className="border-b border-ink/8 pb-3">
+                  <strong className="text-ink">
+                    Client project materials:
+                  </strong>{" "}
+                  During active engagements, we may receive brand guidelines,
+                  raw footage, media assets, and account permissions required to
+                  deliver agreed services.
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    <strong className="text-ink">Basic Technical Data:</strong>{" "}
-                    Standard web servers and hosting providers may automatically
-                    log non-identifying technical data such as browser type,
-                    device category, referring page, and approximate access
-                    time to keep the website running reliably and securely.
-                  </span>
+                <li>
+                  <strong className="text-ink">Basic technical data:</strong>{" "}
+                  Hosting infrastructure may automatically record standard
+                  non-identifying logs such as browser type, device category,
+                  and approximate access time to maintain reliability and
+                  security.
                 </li>
               </ul>
             </section>
@@ -171,48 +135,25 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
                 3. How We Use Your Information
               </h2>
-              <p className="mb-4">
-                We use the information we collect solely for legitimate business
-                purposes, including:
-              </p>
-              <ul className="space-y-3 ml-1">
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Responding to inquiries and discussing how Forge Studios can
-                    support your brand visibility and strategy.
-                  </span>
+              <ul className="space-y-3 max-w-[68ch] mb-6">
+                <li className="border-b border-ink/8 pb-3">
+                  Responding to strategy inquiries and discussing suitable
+                  content and enquiry systems for your business.
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Planning, creating, and delivering content creation,
-                    distribution, positioning, and content system services.
-                  </span>
+                <li className="border-b border-ink/8 pb-3">
+                  Delivering competitor research, content scripting, shoot
+                  guidance, editing, publishing, and account management.
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Communicating project updates, deliverables, scheduling, and
-                    billing details with active clients.
-                  </span>
+                <li className="border-b border-ink/8 pb-3">
+                  Communicating project timelines, approvals, and billing
+                  details with active clients.
                 </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Maintaining website performance, security, and overall user
-                    experience.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Meeting applicable legal, regulatory, or accounting
-                    obligations.
-                  </span>
+                <li>
+                  Maintaining website performance and meeting legal or
+                  accounting obligations.
                 </li>
               </ul>
-              <div className="mt-6 p-6 bg-soft-yellow rounded-2xl border-l-4 border-mango">
+              <div className="p-6 bg-soft-yellow/70 border border-mango/30 rounded-xl max-w-[68ch]">
                 <p className="text-ink font-medium">
                   We never sell, rent, or trade your personal information to
                   third-party marketers or data brokers.
@@ -222,111 +163,66 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
 
             <section id="third-party" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
-                4. Third-Party Services & Links
+                4. Third-Party Services &amp; Links
               </h2>
-              <p className="mb-4">
-                Our website includes direct links to external platforms so you
-                can connect with us easily. Clicking buttons such as Get
-                Started, Start Now, or Chat on WhatsApp redirects you to{" "}
+              <p className="mb-4 max-w-[68ch]">
+                Buttons such as Book Strategy Call, Send Brief on WhatsApp, and
+                Ask on WhatsApp redirect you to{" "}
                 <strong className="text-ink">WhatsApp</strong> (operated by Meta
-                Platforms, Inc.), and footer links may lead to Instagram,
-                LinkedIn, or Twitter/X.
+                Platforms, Inc.), and social links may open Instagram, LinkedIn,
+                or Twitter/X.
               </p>
-              <p>
-                Once you leave our website, any information you share on those
+              <p className="max-w-[68ch]">
+                Once you leave our website, any information shared on external
                 platforms is governed by their respective privacy policies and
-                terms. We encourage you to review the privacy practices of any
-                third-party service you choose to use.
+                terms.
               </p>
             </section>
 
             <section id="cookies" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
-                5. Cookies & Analytics
+                5. Cookies &amp; Analytics
               </h2>
-              <p className="mb-4">
-                Forge Studios keeps tracking minimal. We do not use intrusive
-                advertising cookies or cross-site tracking scripts on this
-                website. Basic technical storage or hosting-level analytics may
-                be used only to ensure smooth page loading and understand
-                general website performance.
-              </p>
-              <p>
-                You can control or disable cookies at any time through your
-                browser settings without affecting your ability to view our
-                website content.
+              <p className="max-w-[68ch]">
+                We keep tracking minimal and do not run intrusive advertising
+                cookies or cross-site trackers on this site. You can manage or
+                disable cookies anytime through your browser settings.
               </p>
             </section>
 
             <section id="security-retention" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
-                6. Data Security & Retention
+                6. Data Security &amp; Retention
               </h2>
-              <p className="mb-4">
-                We take reasonable administrative and technical precautions to
-                protect the information and brand assets shared with us against
-                unauthorized access, alteration, or disclosure. However, no
-                method of electronic transmission or storage is completely
-                infallible.
-              </p>
-              <p>
-                We retain your contact and project information only for as long
-                as needed to respond to your inquiry, fulfill active client
-                engagements, maintain business records, or comply with legal
-                requirements.
+              <p className="max-w-[68ch]">
+                We apply reasonable precautions to safeguard contact details and
+                shared brand materials against unauthorized access or
+                disclosure. Information is retained only as long as needed for
+                your inquiry, active engagement, business records, or legal
+                compliance.
               </p>
             </section>
 
             <section id="your-rights" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
-                7. Your Rights & Choices
+                7. Your Rights &amp; Choices
               </h2>
-              <p className="mb-4">
-                Depending on your location and applicable privacy laws, you may
-                have the right to:
+              <p className="max-w-[68ch]">
+                Depending on applicable privacy laws, you may request access to,
+                correction of, or deletion of personal information we hold about
+                you, or withdraw consent for ongoing communication at any time
+                by contacting us directly.
               </p>
-              <ul className="space-y-3 ml-1">
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Request access to the personal information we hold about
-                    you.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Ask us to correct inaccurate or outdated contact details.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Request deletion of your inquiry or personal data, subject
-                    to any legal or contractual retention obligations.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="w-2 h-2 rounded-full bg-mango mt-2.5 shrink-0" />
-                  <span>
-                    Withdraw consent for ongoing communication at any time by
-                    contacting us.
-                  </span>
-                </li>
-              </ul>
             </section>
 
             <section id="children" className="scroll-mt-28">
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
-                8. Children's Privacy
+                8. Children&apos;s Privacy
               </h2>
-              <p>
-                Forge Studios provides business branding and content strategy
-                services intended for adults and business owners. We do not
-                knowingly collect personal information from individuals under the
-                age of 18. If you believe a minor has shared personal
-                information with us, please contact us so we can promptly remove
-                it.
+              <p className="max-w-[68ch]">
+                Our services are intended for adults and business owners. We do
+                not knowingly collect personal information from individuals under
+                18 years of age.
               </p>
             </section>
 
@@ -334,48 +230,46 @@ export default function PrivacyPolicy({ onBackHome }: PrivacyPolicyProps) {
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
                 9. Changes to This Policy
               </h2>
-              <p>
-                We may update this Privacy Policy periodically to reflect
-                changes in our services, tools, or legal obligations. When we
-                make updates, we will revise the "Last updated" date at the top
-                of this page. Continued use of our website after changes are
-                posted constitutes your acceptance of the updated policy.
+              <p className="max-w-[68ch]">
+                We may update this policy as our services or obligations evolve
+                and will reflect any revision in the &ldquo;Last updated&rdquo;
+                date above.
               </p>
             </section>
 
             <section
               id="contact-us"
-              className="scroll-mt-28 bg-white border border-ink/5 rounded-3xl p-8 md:p-10 shadow-sm"
+              className="scroll-mt-28 bg-surface border border-ink/8 rounded-2xl p-8 md:p-10"
             >
               <h2 className="text-2xl md:text-3xl text-ink mb-4">
                 10. Contact Us
               </h2>
-              <p className="mb-6">
-                If you have any questions about this Privacy Policy, want to
-                request access or deletion of your information, or need
-                clarification on how we handle client materials, reach out to us
-                directly.
+              <p className="mb-6 max-w-[60ch]">
+                For privacy questions or data requests, message us directly on
+                WhatsApp or email our studio.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href="https://wa.me/7542878967?text=Hi%20Forge%20Studios!%20I%20have%20a%20question%20about%20your%20Privacy%20Policy."
+                  href={getWhatsAppUrl(
+                    "Hi Forge Studios! I have a question about your Privacy Policy."
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-mango text-ink px-7 py-3.5 rounded-full font-bold text-base inline-flex items-center gap-2 hover:bg-mango/90 transition-all hover:scale-105 shadow-lg shadow-mango/20"
+                  className="bg-mango text-ink hover:bg-mango-deep px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <MessageCircle size={18} />
+                  <MessageCircle size={17} />
                   Message on WhatsApp
                 </a>
                 <a
-                  href="mailto:fordgeestudios@gmail.com"
-                  className="bg-off-white border border-ink/10 text-ink px-6 py-3.5 rounded-full font-bold text-base inline-flex items-center gap-2 hover:bg-white transition-all"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="bg-off-white border border-ink/12 text-ink hover:border-ink/30 px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Mail size={18} className="text-mango" />
-                  fordgeestudios@gmail.com
+                  <Mail size={17} />
+                  {CONTACT_EMAIL}
                 </a>
               </div>
-              <p className="text-sm text-grey/80 mt-5">
-                Phone / WhatsApp: <strong className="text-ink">7542878967</strong>
+              <p className="text-sm text-muted mt-5 tabular-nums">
+                Phone / WhatsApp: {WHATSAPP_NUMBER}
               </p>
             </section>
           </article>

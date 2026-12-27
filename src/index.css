@@ -2,26 +2,54 @@
 
 @theme {
   --color-mango: #FFC107;
-  --color-soft-yellow: #FFECB3;
+  --color-mango-deep: #E5A900;
+  --color-soft-yellow: #FFF6D6;
   --color-off-white: #FAFAFA;
-  --color-ink: #1A1A1A;
-  --color-grey: #4A4A4A;
-  
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --color-surface: #FFFFFF;
+  --color-ink: #161616;
+  --color-ink-soft: #262626;
+  --color-grey: #4F4F4F;
+  --color-muted: #6B6B6B;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+
   body {
     @apply bg-off-white text-ink font-sans antialiased;
+    overflow-x: hidden;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-bold tracking-tight;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mango);
+    outline-offset: 2px;
   }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
